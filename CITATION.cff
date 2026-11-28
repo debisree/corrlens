@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use corrlens, please cite it."
+title: "corrlens: automated, assumption-aware correlation and association analysis"
+authors:
+  - family-names: "Ray"
+    given-names: "Debisree"
+    orcid: "https://orcid.org/0000-0001-7932-3846"
+    email: "debisreer@gmail.com"
+version: 0.1.0
+license: BSD-3-Clause
+repository-code: "https://github.com/debisree/corrlens"

@@ -1,0 +1,26 @@
+site_name: corrlens
+site_description: Automated, assumption-aware correlation and association analysis for mixed-type data
+repo_url: https://github.com/debisree/corrlens
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy]
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.superfences
+  - pymdownx.snippets
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - User guide:
+      - Type detection: type-detection.md
+      - Statistical tests: statistical-tests.md
+      - Cleaned data & missing values: cleaning.md
+      - Outputs: outputs.md
+      - Command line: cli.md
+      - Large datasets & astronomy: large-datasets.md
+  - API reference: api.md
+  - FAQ & limitations: faq.md
+  - Contributing: contributing.md
+  - Changelog: changelog.md

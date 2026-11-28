@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "corrlens"
+version = "0.1.0"
+description = "Automated, assumption-aware correlation and association analysis for mixed-type data"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Debisree Ray", email = "debisreer@gmail.com" }]
+keywords = ["correlation", "chi-square", "cramers-v", "eda", "statistics", "heatmap", "data-types"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.15", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+astro = ["astropy>=6.0"]
+parquet = ["pyarrow>=14"]
+dev = ["pytest>=8", "build", "twine"]
+
+[project.scripts]
+corrlens = "corrlens.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/debisree/corrlens"
+Issues = "https://github.com/debisree/corrlens/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/corrlens"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning"]
