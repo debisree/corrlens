@@ -120,7 +120,8 @@ Valid semantic types: `numeric`, `ordinal`, `binary`, `categorical`,
 | `matrices()` | `{"numeric" / "categorical" / "mixed": (effect DataFrame, p_adj DataFrame)}` |
 | `plot(which=None)` | dict of matplotlib Figures, or one Figure if `which` is given |
 | `save_plots(prefix="corrlens")` | write PNGs; returns the paths |
-| `to_html(path=None)` | self-contained HTML report; returns the HTML string |
+| `to_html(path=None, open_browser=None)` | self-contained HTML report; writes it to `path` and, in a notebook, opens it in a new browser tab. Returns the HTML string (an `HTMLReport`, with `.path` and `.open()`) |
+| `show()` | write the report to a temporary file and open it in a browser tab |
 | `to_csv(path)` | write the findings table |
 | `clean_df` | typed copy of the full input (cached) |
 | `missing`, `missing_requested` | missing-value strategy used / requested |

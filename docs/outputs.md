@@ -112,7 +112,8 @@ fig.savefig("numeric.pdf")
 ## Exports
 
 ```python
-report.to_html("report.html")   # self-contained file (images embedded)
+report.to_html("report.html")   # self-contained file (images embedded); opens in a browser tab in notebooks
+report.show()                   # just look at it: temp file, opened in a browser tab
 report.to_csv("findings.csv")   # the findings table
 report.schema.to_json("schema.json")
 ```
@@ -121,6 +122,13 @@ The HTML report contains the summary, all heatmaps, the full findings table
 (significant rows highlighted), the adjusted p-value matrix and the
 column-type table. It is a single file with no external dependencies, so you can
 email it or attach it to a ticket.
+
+In a Jupyter notebook (classic, JupyterLab or VS Code), `to_html()` opens the
+written file in a new tab of your default browser and the cell shows a one-line
+summary instead of the raw HTML. Pass `open_browser=False` (or set the
+environment variable `CORRLENS_NO_BROWSER=1`) to turn this off, or
+`open_browser=True` to open it from a script. If Jupyter runs on a remote
+server, the browser would open on that server, so download the file instead.
 
 ## Cleaned data
 

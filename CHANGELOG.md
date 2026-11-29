@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- `Report.to_html()` opens the written report in a new browser tab when run in a
+  Jupyter notebook (`open_browser=` to control it; `CORRLENS_NO_BROWSER=1` to disable),
+  and no longer dumps the raw HTML into the notebook output. It still returns the HTML
+  string, now an `HTMLReport` with `.path` and `.open()`.
+
+### Added
+- `Report.show()`: open the HTML report in a browser tab without choosing a file name.
+
 ## [0.1.0] - 2026-11-22
 
 ### Added

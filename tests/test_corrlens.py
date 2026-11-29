@@ -145,6 +145,20 @@ def test_outputs(df, tmp_path):
     assert "KEY FINDINGS" in rep.summary()
 
 
+def test_to_html_returns_path_and_opens_browser(df, tmp_path, monkeypatch):
+    import webbrowser
+    opened = []
+    monkeypatch.setattr(webbrowser, "open_new_tab", lambda url: opened.append(url))
+    rep = corrlens.analyze(df, corrlens.detect(df).confirm())
+    out = rep.to_html(tmp_path / "r.html")              # not a notebook: no browser
+    assert isinstance(out, str) and out.path.exists() and opened == []
+    assert "<html" not in repr(out) and "r.html" in repr(out)   # short display, no raw markup
+    rep.to_html(tmp_path / "r2.html", open_browser=True)
+    assert opened == [(tmp_path / "r2.html").resolve().as_uri()]
+    with pytest.raises(ValueError):
+        rep.to_html(open_browser=True)
+
+
 def test_sampling_note():
     rng = np.random.default_rng(0)
     d = pd.DataFrame(rng.normal(size=(5000, 3)), columns=list("abc"))
