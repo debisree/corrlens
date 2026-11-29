@@ -101,8 +101,7 @@ Pairwise tests do not control for confounders (partial correlation is on the roa
 
 ## Author
 
-**Debisree Ray, Ph.D.**
-[GitHub](https://github.com/debisree) · [LinkedIn](https://www.linkedin.com/in/debisree-ray-ph-d-82241355/) · [ORCID 0000-0001-7932-3846](https://orcid.org/0000-0001-7932-3846)
+Debisree Ray · [GitHub](https://github.com/debisree)
 
 ## Citation
 
