@@ -15,4 +15,4 @@ from .detect import ColumnInfo, Schema, detect
 from .report import Report
 
 __all__ = ["analyze", "convert", "detect", "Schema", "ColumnInfo", "Report"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
